@@ -2,7 +2,11 @@
 // such as input parsing and math utilities.
 package aoc
 
-import "strconv"
+import (
+	"os"
+	"strconv"
+	"strings"
+)
 
 func Mod(a, b int) int {
 	return (a%b + b) % b
@@ -14,4 +18,14 @@ func StringToInt(s string) int {
 		panic(err)
 	}
 	return n
+}
+
+func FileToString(p string) string {
+	data, err := os.ReadFile(p)
+	if err != nil {
+		panic(err)
+	}
+
+	trimmed := strings.TrimSpace(string(data))
+	return trimmed
 }
