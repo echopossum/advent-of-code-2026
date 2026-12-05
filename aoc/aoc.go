@@ -3,6 +3,7 @@
 package aoc
 
 import (
+	"bufio"
 	"os"
 	"strconv"
 	"strings"
@@ -28,4 +29,25 @@ func FileToString(p string) string {
 
 	trimmed := strings.TrimSpace(string(data))
 	return trimmed
+}
+
+func FileToArray(p string) []string {
+	var result []string
+	file, err := os.Open(p)
+	if err != nil {
+		panic(err)
+	}
+	defer func() {
+		_ = file.Close()
+	}()
+
+	scanner := bufio.NewScanner(file)
+	for scanner.Scan() {
+		result = append(result, scanner.Text())
+	}
+	if scanner.Err() != nil {
+		panic(scanner.Err())
+	}
+
+	return result
 }

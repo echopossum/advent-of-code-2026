@@ -31,6 +31,9 @@ func main() {
 	for scanner.Scan() {
 		counts[scanner.Text()]++
 	}
+	if scanner.Err() != nil {
+		panic(scanner.Err())
+	}
 
 	for k, v := range counts {
 		results = append(results, Thing{id: k, count: v})
