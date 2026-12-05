@@ -21,7 +21,7 @@ func main() {
 
 	file, err := os.Open("puzzle-input.txt")
 	if err != nil {
-		fmt.Println(err)
+		panic(err)
 	}
 	defer func() {
 		_ = file.Close()
