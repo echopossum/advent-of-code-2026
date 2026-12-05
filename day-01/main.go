@@ -1,10 +1,8 @@
 package main
 
 import (
-	"bufio"
 	"cmp"
 	"fmt"
-	"os"
 	"slices"
 
 	"advent-of-code-2026/aoc"
@@ -19,20 +17,10 @@ func main() {
 	counts := make(map[string]int)
 	results := []Thing{}
 
-	file, err := os.Open("puzzle-input.txt")
-	if err != nil {
-		panic(err)
-	}
-	defer func() {
-		_ = file.Close()
-	}()
+	stringArray := aoc.FileToArray("puzzle-input.txt")
 
-	scanner := bufio.NewScanner(file)
-	for scanner.Scan() {
-		counts[scanner.Text()]++
-	}
-	if scanner.Err() != nil {
-		panic(scanner.Err())
+	for _, v := range stringArray {
+		counts[v]++
 	}
 
 	for k, v := range counts {
