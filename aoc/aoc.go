@@ -4,6 +4,7 @@ package aoc
 
 import (
 	"bufio"
+	"log"
 	"os"
 	"strconv"
 	"strings"
@@ -50,4 +51,16 @@ func FileToArray(p string) []string {
 	}
 
 	return result
+}
+
+func FileToSingleString(p string) string {
+	content, err := os.ReadFile(p)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	replacer := strings.NewReplacer("\r\n", "", "\n", "")
+	oneLine := replacer.Replace(string(content))
+
+	return oneLine
 }
