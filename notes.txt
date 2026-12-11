@@ -1,0 +1,7 @@
+
+
+
+Day 4 when you need to find the shortest sequence of characters to get a pattern, try a length for each pattern and when you run into a wrong character go to the next length
+
+Day 5 look at potentially using BFS instead of loops nested within loops nested within loops
+You don't have to start with the graph, you can build it live
