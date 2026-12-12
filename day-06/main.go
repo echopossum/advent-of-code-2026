@@ -15,8 +15,7 @@ func makeGraph(fp string) map[string]map[string]bool {
 		if len(graph[id]) == 0 {
 			graph[id] = make(map[string]bool)
 		}
-		con := strings.Split(connections, ",")
-		for _, cID := range con {
+		for cID := range strings.SplitSeq(connections, ",") {
 			graph[id][string(cID)] = true
 			if len(graph[cID]) == 0 {
 				graph[cID] = make(map[string]bool)
@@ -55,6 +54,6 @@ func part1() {
 }
 
 func part2() {
-	graph := makeGraph("puzzleiinput.txt")
+	graph := makeGraph("puzzle-input.txt")
 	fmt.Println(graph["1"])
 }
